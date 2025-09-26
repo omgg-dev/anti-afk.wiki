@@ -150,7 +150,7 @@ public class AntiAfkToogleExample : MonoBehaviour
 
     public void ToggleAfk()
     {
-        AntiAfk.ToogleAfk(playerId);
+        AntiAfk.ToogleAfk(playerId); // You just need to access to the AntiAfk GameObject and call the ToogleAfk function using the actual player id
     }
 }
 
