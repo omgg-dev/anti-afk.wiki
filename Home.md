@@ -27,3 +27,54 @@ The `AntiAfk` MonoBehaviour exposes the following fields in the Inspector (with 
 | **Max AFK Turns**       | `int`   | `3`     | Number of tolerated AFK turns before a player is kicked (only if strict).   |
 
 ---
+
+## 🎮 Usage
+
+1. Add the **AntiAfk** component to a GameObject in your scene.
+2. Call `ToogleAfk(playerId)` at the start of a player’s turn to begin AFK checking for that player.
+3. The system will automatically detect inputs (`Input.anyKeyDown` or mouse movement).  
+   - If input is detected → AFK timer resets.  
+   - If no input → countdown starts, then either skip or kick the player.  
+4. Listen to the **UnityEvents** to hook into your game’s logic.
+
+---
+
+## 📡 Events
+
+You can subscribe directly in the Inspector or via code:
+
+| Event                   | Args                   | Description                                                         |
+|--------------------------|------------------------|---------------------------------------------------------------------|
+| **OnCountdownStarted**   | `(int playerId, float countdownDuration)` | Fired when the countdown starts.                                   |
+| **OnCountdownTick**      | `(int playerId, float secondsLeft)`       | Fired every second while the countdown is running.                  |
+| **OnCountdownEnded**     | `(int playerId)`                         | Fired when the countdown reaches 0.                                 |
+| **OnPlayerKicked**       | `(int playerId)`                         | Fired when a player is kicked for being AFK too many times.          |
+| **OnPlayerTurnSkipped**  | `(int playerId)`                         | Fired when a player’s turn is skipped due to AFK.                    |
+| **OnPlayerWakeUp**       | `(int playerId)`                         | Fired when a player provides input again (keyboard or mouse).        |
+
+---
+
+## 🧩 Example
+
+```csharp
+public class GameManager : MonoBehaviour
+{
+    [SerializeField] private AntiAfk antiAfk;
+
+    private void Start()
+    {
+        // Subscribe via code
+        antiAfk.OnPlayerKicked.AddListener(OnPlayerKickedHandler);
+    }
+
+    public void StartTurn(int playerId)
+    {
+        antiAfk.ToogleAfk(playerId);
+    }
+
+    private void OnPlayerKickedHandler(int playerId)
+    {
+        Debug.Log($"Player {playerId} was kicked for being AFK!");
+        // Implement your kick logic here
+    }
+}
