@@ -37,7 +37,7 @@ The `AntiAfk` MonoBehaviour exposes the following fields in the Inspector (with 
    - If no input → countdown starts, then either skip or kick the player.  
 4. Listen to the **UnityEvents** to hook into your game’s logic.
 
-In case you want to use the AntiAfk package with network framework like `Photon Fusion` (which is possible), clients must communicate with the host when there are considered as AFK, so the host can kick player or just skip the turn.
+> In case you want to use the AntiAfk package with network framework like `Photon Fusion` (which is possible), clients must communicate with the host when there are considered as AFK, so the host can kick player or just skip the turn.
 
 ---
 
